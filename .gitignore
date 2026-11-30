@@ -1,0 +1,7 @@
+.env
+__pycache__/
+videos/*/audio/
+videos/*/audio-preview/
+videos/*/slides/
+videos/*/out/
+.DS_Store
