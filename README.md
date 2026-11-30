@@ -11,6 +11,10 @@ Read those first. They're short, and they're how your video is judged.
 For CBIS 4210/5210, this is how you make your **2 to 3 minute capstone
 presentation video**.
 
+**Watch how it works (4 min):** https://youtu.be/m4Trke0DY1I
+
+**Step-by-step guide with a checklist:** https://claude.ai/artifact/C2hshEUPGhoLU8wvo6KgPo
+
 ## Setup (about 10 minutes)
 
 You need Python 3.10 or newer, Claude Code, and a terminal (Mac, or WSL on Windows).
@@ -71,9 +75,10 @@ python3 scripts/build.py roster-app --confirm      # 6. the MP4 and captions
 6. **Build.** `build.py --confirm` puts it together in `out/`. It checks two
    things and only says `"ok": true` when both pass: the video is as long as
    the narration, and the captions match the script word for word.
-7. **Turn it in.** Upload the MP4 to YouTube as *Unlisted* (add the `.srt` as
-   captions), put the link in your README and your Phase 3 submission, and bring
-   the file on a laptop to class.
+7. **Turn it in.** Upload the MP4 to YouTube as *Unlisted* (not Private: nobody
+   else can open a private video) and add the `.srt` as captions. Put the link at
+   the top of your project's README. In class, your team shows it from that link,
+   so open it signed out first to check it plays.
 
 **Try it for free first.** `--preview` swaps the ElevenLabs voice for a free
 placeholder (the Mac's built-in voice, or silence elsewhere), so you can check
