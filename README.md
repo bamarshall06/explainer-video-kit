@@ -9,7 +9,8 @@ It follows Dr. Marshall's video standards, which are in [STANDARDS.md](STANDARDS
 Read those first. They're short, and they're how your video is judged.
 
 For CBIS 4210/5210, this is how you make your **2 to 3 minute capstone
-presentation video**.
+presentation video**. For MMIS 6299, it's your **5 minute Phase 8 video**,
+made in two halves (see "MMIS 6299: two halves, one video" below).
 
 **Watch how it works (4 min):** https://youtu.be/m4Trke0DY1I
 
@@ -80,6 +81,36 @@ python3 scripts/build.py roster-app --confirm      # 6. the MP4 and captions
    the top of your project's README. In class, your team shows it from that link,
    so open it signed out first to check it plays.
 
+## MMIS 6299: two halves, one video
+
+Phase 8's video is **5 minutes at most: 2.5 minutes each**. Each partner makes
+their own half in the same repo, with their own ElevenLabs key in their own
+`.env` and their own voice, then one of you joins them.
+
+```sh
+python3 scripts/new.py ourapp-a          # partner A, on A's computer
+python3 scripts/new.py ourapp-b          # partner B, on B's computer
+```
+
+1. In each half's `storyboard.json`, set `"max_seconds": 150`. To use your own
+   voice, add `"voice_id": "<the voice's ID>"`; it overrides `config.json` for
+   that half only, so neither of you re-voices the other.
+2. Each partner runs the seven steps on their own half, ending with
+   `build.py <half> --confirm` saying `"ok": true`. Commit and push your half,
+   `out/` included, so the other partner has both (`.env` is never committed).
+3. Join them:
+   ```sh
+   python3 scripts/join.py ourapp-a ourapp-b --out ourapp          # dry run
+   python3 scripts/join.py ourapp-a ourapp-b --out ourapp --confirm
+   ```
+   It checks the joined video runs as long as both halves, no more than 5
+   minutes, and the captions match both scripts word for word.
+4. Upload `videos/ourapp/out/ourapp.mp4` to YouTube as *Unlisted*, add the
+   `.srt` as captions, and put the link on the Phase 8 form. Open it signed out
+   first to check it plays.
+
+STANDARDS.md has the 6299 table: who covers what, and where the defense goes.
+
 **Try it for free first.** `--preview` swaps the ElevenLabs voice for a free
 placeholder (the Mac's built-in voice, or silence elsewhere), so you can check
 the timing and the slides without spending anything:
@@ -87,6 +118,7 @@ the timing and the slides without spending anything:
 ```sh
 python3 scripts/voice.py roster-app --preview --confirm
 python3 scripts/build.py roster-app --preview --confirm
+python3 scripts/join.py ourapp-a ourapp-b --out ourapp --confirm   # 6299: preview halves join too
 ```
 
 `videos/example/` is a finished sample about a made-up app. Run the seven
@@ -115,3 +147,4 @@ If you run out, narrate the missing scenes yourself. The video still counts.
 | `missing_pictures` | Run `snap.py`, or save the screenshot under the name the storyboard uses. |
 | A word is said wrong | Add it to `pronounce` in `config.json`, never to the script. |
 | `over the 180 s limit` | Cut words. About 150 words is one minute. |
+| `over the 300 s limit` (join) | The halves are too long together. Cut words in one, voice it and build it again. |

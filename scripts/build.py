@@ -24,7 +24,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _kit import (audio_dir, check_fresh, clip_name, config, duration, emit, fail,  # noqa: E402
+from _kit import (with_voice, audio_dir, check_fresh, clip_name, config, duration, emit, fail,  # noqa: E402
                   load_storyboard, need, parse_script, project)
 
 TOLERANCE = 0.25
@@ -102,6 +102,7 @@ if __name__ == "__main__":
     need("ffprobe")
     proj = project(args.slug)
     sb = load_storyboard(proj)
+    cfg = with_voice(cfg, sb)
     cues = parse_script(proj)
     check_fresh(proj, sb, cues)
     adir = audio_dir(proj, args.preview)

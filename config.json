@@ -9,6 +9,7 @@
   "credits_per_char": {"eleven_multilingual_v2": 1.0, "eleven_flash_v2_5": 0.5, "eleven_turbo_v2_5": 0.5, "default": 1.0},
   "words_per_minute": 150,
   "max_seconds": 180,
+  "join_max_seconds": 300,
   "scene_gap": 0.4,
   "width": 1920,
   "height": 1080,

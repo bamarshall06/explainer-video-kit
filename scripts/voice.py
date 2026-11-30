@@ -26,7 +26,7 @@ import tempfile
 import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _kit import (api_key, audio_dir, check_fresh, clip_name, config, credits_per_char,  # noqa: E402
+from _kit import (with_voice, api_key, audio_dir, check_fresh, clip_name, config, credits_per_char,  # noqa: E402
                   duration, emit, fail, load_storyboard, need, parse_script, project,
                   request, voiced)
 from lint import lint  # noqa: E402
@@ -61,6 +61,7 @@ if __name__ == "__main__":
     need("ffprobe")
     proj = project(args.slug)
     sb = load_storyboard(proj)
+    cfg = with_voice(cfg, sb)
     cues = parse_script(proj)
     check_fresh(proj, sb, cues)
 

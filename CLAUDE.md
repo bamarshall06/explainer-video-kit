@@ -35,11 +35,17 @@ storyboard. Read [README.md](README.md) for the steps and
 7. **The video is finished only when `build.py <slug> --confirm` exits 0** with
    both checks passing. Don't call it done before that.
 8. **Mispronounced words** go in `config.json` → `pronounce`, never in the script.
+9. **MMIS 6299 makes two halves and joins them.** Each partner's half is its own
+   project (`<name>-a`, `<name>-b`) with `"max_seconds": 150`, written by that
+   partner, voiced with their own key. Draft the defense scenes from what the
+   student tells you about their decisions; never invent a reason for them.
+   The joined video is finished only when `join.py <a> <b> --out <name> --confirm`
+   exits 0. Follow STANDARDS.md's 6299 table.
 
 ## Storyboard format
 
 ```json
-{"title": "...", "max_seconds": 180,
+{"title": "...", "max_seconds": 180, "voice_id": "(optional: this video only)",
  "scenes": [{"beat": "hook", "say": "...",
              "show": [{"step": 1}, {"step": 2, "at": 0.5}, {"image": "shots/home.png", "at": 0.8}]}]}
 ```

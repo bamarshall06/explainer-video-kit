@@ -147,6 +147,14 @@ def parse_script(proj):
     return out
 
 
+def with_voice(cfg, sb):
+    """A storyboard may name its own voice_id. Two partners making the two halves
+    of one video each keep their own voice, and neither re-voices the other."""
+    if sb.get("voice_id"):
+        cfg = {**cfg, "voice_id": sb["voice_id"]}
+    return cfg
+
+
 def check_fresh(proj, sb, cues):
     """script.md must say what storyboard.json says, or the audio is for old words."""
     want = [say(s) for s in sb["scenes"]]
